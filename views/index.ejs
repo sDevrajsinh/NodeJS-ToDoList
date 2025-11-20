@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>To-Do List</h1>
+
+    <a class="btn add" href="/create">+ Add New Task</a>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+
+        <% tasks.forEach(task => { %>
+            <tr>
+                <td><%= task.id %></td>
+                <td><%= task.title %></td>
+                <td><%= task.description %></td>
+                <td>
+                    <a class="btn edit" href="/edit/<%= task.id %>">Edit</a>
+
+                    <form class="delete-form" action="/delete/<%= task.id %>" method="POST">
+                        <button class="btn delete" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        <% }) %>
+
+    </table>
+</div>
+
+</body>
+</html>
